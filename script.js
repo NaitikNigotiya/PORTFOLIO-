@@ -143,7 +143,6 @@ const sectionNavMap = {
   'home':         'nav-home',
   'about':        'nav-about',
   'skills':       'nav-skills',
-  'services':     'nav-services',
   'projects':     'nav-projects',
   'certificates': 'nav-certificates',
   'experience':   'nav-experience',
