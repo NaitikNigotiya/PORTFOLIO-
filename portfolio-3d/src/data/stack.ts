@@ -1,9 +1,27 @@
-export interface StackItem {
-  name: string;
-  detail: string;
-  iconSrc?: string;
-  monogram: string;
-}
+export type StackBrandIconId =
+  | 'react'
+  | 'typescript'
+  | 'tailwindcss'
+  | 'firebase'
+  | 'vite'
+  | 'pwa'
+  | 'recharts'
+  | 'github'
+  | 'n8n';
+
+export type StackItem =
+  | {
+      name: string;
+      detail: string;
+      iconId: StackBrandIconId;
+      iconSrc?: never;
+    }
+  | {
+      name: string;
+      detail: string;
+      iconSrc: string;
+      iconId?: never;
+    };
 
 export interface StackCategory {
   id: string;
@@ -25,35 +43,31 @@ export const STACK_CATEGORIES: StackCategory[] = [
         name: 'HTML',
         detail: 'Semantic Markup',
         iconSrc: '/images/skills/html.png',
-        monogram: 'HTM',
       },
       {
         name: 'CSS',
         detail: 'Styling & Layout',
         iconSrc: '/images/skills/css.png',
-        monogram: 'CSS',
       },
       {
         name: 'JavaScript',
         detail: 'Logic & Interactivity',
         iconSrc: '/images/skills/javascript.png',
-        monogram: 'JS',
       },
       {
         name: 'React',
         detail: 'Hooks · Router · Real-time',
-        iconSrc: '/images/skills/react.png',
-        monogram: 'RCT',
+        iconId: 'react',
       },
       {
         name: 'TypeScript',
         detail: 'Type-Safe JS',
-        monogram: 'TS',
+        iconId: 'typescript',
       },
       {
         name: 'Tailwind CSS',
         detail: 'Utility-First CSS',
-        monogram: 'TW',
+        iconId: 'tailwindcss',
       },
     ],
   },
@@ -68,27 +82,26 @@ export const STACK_CATEGORIES: StackCategory[] = [
         name: 'Python',
         detail: 'Programming · FastAPI',
         iconSrc: '/images/skills/python.png',
-        monogram: 'PY',
       },
       {
         name: 'Firebase',
         detail: 'Auth & Firestore',
-        monogram: 'FB',
+        iconId: 'firebase',
       },
       {
         name: 'Vite',
         detail: 'Build Tool',
-        monogram: 'VT',
+        iconId: 'vite',
       },
       {
         name: 'PWA',
         detail: 'Progressive Web App',
-        monogram: 'PWA',
+        iconId: 'pwa',
       },
       {
         name: 'Recharts',
         detail: 'Data Visualisation',
-        monogram: 'RC',
+        iconId: 'recharts',
       },
     ],
   },
@@ -102,17 +115,16 @@ export const STACK_CATEGORIES: StackCategory[] = [
         name: 'Git',
         detail: 'Version Control',
         iconSrc: '/images/skills/git.png',
-        monogram: 'GIT',
       },
       {
         name: 'GitHub',
         detail: 'Collaboration Platform',
-        monogram: 'GH',
+        iconId: 'github',
       },
       {
         name: 'n8n',
         detail: 'Workflow Automation',
-        monogram: 'N8N',
+        iconId: 'n8n',
       },
     ],
   },
@@ -127,19 +139,16 @@ export const STACK_CATEGORIES: StackCategory[] = [
         name: 'UI Design',
         detail: 'Figma & Prototyping',
         iconSrc: '/images/skills/figma.png',
-        monogram: 'FIG',
       },
       {
         name: 'Canva',
         detail: 'Design & Content',
         iconSrc: '/images/skills/canva.png',
-        monogram: 'CNV',
       },
       {
         name: 'Photoshop',
         detail: 'Graphic Editing',
         iconSrc: '/images/skills/photoshop.png',
-        monogram: 'PSD',
       },
     ],
   },

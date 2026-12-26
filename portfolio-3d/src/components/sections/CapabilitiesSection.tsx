@@ -2,7 +2,41 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { STACK_CATEGORIES } from '@/data/stack';
+import { BarChart3 } from 'lucide-react';
+import {
+  SiFirebase,
+  SiGithub,
+  SiN8N,
+  SiPwa,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
+} from 'react-icons/si';
+import { STACK_CATEGORIES, type StackBrandIconId } from '@/data/stack';
+
+function StackBrandIcon({ id }: { id: StackBrandIconId }) {
+  switch (id) {
+    case 'react':
+      return <SiReact className="h-5 w-5 text-[#61DAFB]" aria-hidden="true" />;
+    case 'typescript':
+      return <SiTypescript className="h-5 w-5 text-[#3178C6]" aria-hidden="true" />;
+    case 'tailwindcss':
+      return <SiTailwindcss className="h-5 w-5 text-[#38BDF8]" aria-hidden="true" />;
+    case 'firebase':
+      return <SiFirebase className="h-5 w-5 text-[#FFCA28]" aria-hidden="true" />;
+    case 'vite':
+      return <SiVite className="h-5 w-5 text-[#9382FF]" aria-hidden="true" />;
+    case 'pwa':
+      return <SiPwa className="h-5 w-5 text-[#A78BFA]" aria-hidden="true" />;
+    case 'recharts':
+      return <BarChart3 className="h-5 w-5 text-[#38BDF8]" aria-hidden="true" />;
+    case 'github':
+      return <SiGithub className="h-5 w-5 text-[#F0F0F0]" aria-hidden="true" />;
+    case 'n8n':
+      return <SiN8N className="h-5 w-5 text-[#FF6D5A]" aria-hidden="true" />;
+  }
+}
 
 export function CapabilitiesSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -60,20 +94,18 @@ export function CapabilitiesSection() {
                   key={item.name}
                   className="flex items-center gap-3.5 border-b border-white/10 pb-3.5"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-white/5 p-1">
-                    {item.iconSrc ? (
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/[0.04]">
+                    {item.iconId !== undefined ? (
+                      <StackBrandIcon id={item.iconId} />
+                    ) : (
                       <Image
                         src={item.iconSrc}
-                        alt={item.name}
-                        width={24}
-                        height={24}
-                        sizes="24px"
+                        alt=""
+                        width={20}
+                        height={20}
+                        sizes="20px"
                         className="h-5 w-5 object-contain"
                       />
-                    ) : (
-                      <span className="font-mono-tabular text-[10px] font-medium text-white/80">
-                        {item.monogram}
-                      </span>
                     )}
                   </div>
                   <div className="min-w-0">
