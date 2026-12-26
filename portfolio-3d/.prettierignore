@@ -1,0 +1,10 @@
+.next
+out
+build
+dist
+node_modules
+*.glb
+*.gltf
+*.hdr
+*.exr
+next-env.d.ts

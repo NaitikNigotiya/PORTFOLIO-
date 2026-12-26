@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+:root {
+  --santal-paper: #f0f0f0;
+  --santal-ink: #0f0f0f;
+  --santal-muted: #525252;
+  --santal-hairline: rgba(15, 15, 15, 0.14);
+  --santal-hairline-dark: rgba(240, 240, 240, 0.16);
+  --santal-accent: #8f2424;
+}
+
+html.santal-inverted {
+  --santal-paper: #0f0f0f;
+  --santal-ink: #f0f0f0;
+  --santal-muted: #a3a3a3;
+  --santal-hairline: rgba(240, 240, 240, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--santal-paper);
+    color: var(--santal-ink);
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    background-color: var(--santal-paper);
+    color: var(--santal-ink);
+    font-family: var(--font-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 280ms ease,
+      color 280ms ease;
+  }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+    input,
+    select,
+    textarea {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.santal-link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .santal-link-underline:hover {
+    opacity: 0.65;
+  }
+
+  .swiss-plate-3d {
+    transform: perspective(1100px) translateZ(0);
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 320ms ease;
+  }
+
+  .swiss-card-group:hover .swiss-plate-3d {
+    transform: perspective(1100px) translate3d(0, -4px, 10px);
+  }
+
+  .swiss-card-media img {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .swiss-card-group:hover .swiss-card-media img {
+    transform: scale(1.028);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swiss-plate-3d,
+  .swiss-card-media img,
+  body {
+    transition: none !important;
+    transform: none !important;
+  }
+}

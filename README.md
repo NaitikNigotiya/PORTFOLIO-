@@ -1,108 +1,54 @@
-# 🌐 Personal Portfolio Website
+# Naitik Nigotiya — Portfolio (`portfolio-3d/`)
 
-Welcome to my personal portfolio website! This project showcases my skills, projects, achievements, and experience as a Computer Science student and aspiring Full Stack Developer.
+Personal portfolio of **Naitik Nigotiya** (Frontend Developer & Visual Designer, B.Tech CSE at Bennett University), upgraded into a Next.js App Router architectural monograph inside `portfolio-3d/` while archiving the original static HTML/CSS/JS site under `legacy-archive/`.
 
-## 🚀 Live Demo
+## Repository Structure
 
-🔗 https://your-portfolio-link.vercel.app
-
----
-
-## 📌 About
-
-This portfolio is designed to provide a modern and responsive platform to showcase:
-
-- 👨‍💻 About Me
-- 🛠️ Technical Skills
-- 📂 Featured Projects
-- 📜 Certifications
-- 🎓 Education
-- 📞 Contact Information
-- 🔗 Social Media Links
-
----
-
-## ✨ Features
-
-- Responsive Design
-- Smooth Scrolling Navigation
-- Modern UI/UX
-- Interactive Animations
-- Project Showcase
-- Contact Section
-- Mobile Friendly
-- Fast Loading
-
----
-
-## 🛠️ Built With
-
-- HTML5
-- CSS3
-- JavaScript
-- Vercel (Deployment)
-
----
-
-## 📁 Project Structure
-
-```
-Portfolio/
-│
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   └── fonts/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
+```text
+portfolio/
+├── portfolio-3d/      # Active Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 portfolio
+│   ├── src/
+│   │   ├── app/       # App Router pages (/, /works/[slug]) & self-hosted variable fonts
+│   │   ├── components/# Layout, Santalarch chapters, Case Study drawer & motion choreography
+│   │   └── data/      # Typed projects (12), certificates (5), stack (17) & profile data
+│   └── public/images/ # Local optimized portfolio photography, previews & credentials
+├── legacy-archive/    # Preserved previous static portfolio (index.html, style.css, script.js, assets/)
+├── AGENTS.md          # Workspace engineering rules
+└── PROJECT_GUIDELINES.md
 ```
 
----
+## Tech Stack (`portfolio-3d/`)
 
-## 🚀 Installation
+- **Framework:** Next.js 16 (App Router) · React 19 · TypeScript
+- **Styling & Icons:** Tailwind CSS v4 · Self-hosted `Inter` & `JetBrains Mono` · Lucide React
+- **Motion:** Lenis smooth scroll + GSAP (`ScrollTrigger`, `@gsap/react`) + Framer Motion
 
-Clone the repository:
+## Local Development
 
 ```bash
-git clone https://github.com/YourUsername/Portfolio.git
+cd portfolio-3d
+npm install
+npm run dev
 ```
 
-Navigate to the project folder:
+Open http://localhost:3000 in your browser.
+
+### Verification Scripts (`portfolio-3d/`)
 
 ```bash
-cd Portfolio
+npm run format:check
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-Open `index.html` in your browser.
+## Deployment (Vercel)
 
----
+Because the active Next.js project resides in `portfolio-3d/`, ensure Vercel **Project Settings → General → Root Directory** is set to `portfolio-3d`.
 
-## 📸 Preview
+## Contact
 
-Add a screenshot of your portfolio here.
-
-```
-assets/preview.png
-```
-
----
-
-## 📬 Contact
-
-**Naitik Nigotiya**
-
-- 📧 Email: your-email@example.com
-- 💼 LinkedIn: https://linkedin.com/in/your-profile
-- 💻 GitHub: https://github.com/NaitikNigotiya
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
----
-
-⭐ If you like this project, consider giving it a star!
+- **Website:** https://www.naitiknigotiya.xyz/
+- **Email:** nigotiyanaitik@gmail.com
+- **GitHub:** https://github.com/NaitikNigotiya
+- **LinkedIn:** https://www.linkedin.com/in/naitik-nigotiya

@@ -30,3 +30,15 @@ npm-debug.log*
 node_modules/
 dist/
 .cache/
+
+# ===== NEXT.JS / BUILD =====
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# ===== LOCAL AI AGENT TOOLING =====
+.agent/
+.agents/
+skills-lock.json
+
